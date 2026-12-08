@@ -1,0 +1,23 @@
+image: maven:3.9-eclipse-temurin-17
+
+options:
+  docker: true
+
+pipelines:
+  default:
+    - step:
+        name: Build and Test
+        caches:
+          - maven
+        script:
+          # step 1: clean, build and test
+          - mvn clean package test
+          # step 2: Authenticate with docker register
+          # - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
+          - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin 
+          # step 3: Build and tag the image (using commit hash and 'latest')
+          #- docker build -t $IMAGE_NAME:$BITBUCKET_COMMIT -t $DOCKER_USERNAME/$IMAGE_NAME:latest .
+          - docker build -t $DOCKER_USERNAME/$IMAGE_NAME:$BITBUCKET_COMMIT -t $DOCKER_USERNAME/$IMAGE_NAME:latest .
+            # step 4: Push both tags to docker registry
+          - docker push $DOCKER_USERNAME/$IMAGE_NAME:$BITBUCKET_COMMIT
+          - docker push $DOCKER_USERNAME/$IMAGE_NAME:latest

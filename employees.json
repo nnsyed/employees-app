@@ -1,0 +1,16 @@
+[ {
+  "id" : 1,
+  "name" : "Alice Johnson",
+  "role" : "Staff Engineer",
+  "email" : "alice@example.com"
+}, {
+  "id" : 2,
+  "name" : "Bob Smith",
+  "role" : "Product Manager",
+  "email" : "bob@example.com"
+}, {
+  "id" : 3,
+  "name" : "Nick Stood",
+  "role" : "VP Engineering",
+  "email" : "nick@example.com"
+} ]
