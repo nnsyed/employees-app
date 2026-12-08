@@ -1,0 +1,40 @@
+name: Employee app CI/CD pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Check out the respository code
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Java Environment
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      # Step 3: Grant execute permissions to the maven wrapper script
+      - name: Make maven wrapper executable
+        run: chmod +x ./mvnw
+
+      # Step 4: Run the mavne compile and build target
+      - name: Build with maven
+        run: ./mvnw clean compile
+
+      # Step 5: Run your Spring boot unit and integration tests
+      - name: Run tests
+        run: ./mvnw test
+
+      # Step 6: Execute the deploy target
+      - name: Deploy application
+        run: ./mvnw deploy
