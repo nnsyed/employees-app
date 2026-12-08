@@ -27,8 +27,8 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
           server-id: github
-          server-username: ${{ github.actor }}
-          server-password: ${{ secrets.GITHUB_TOKEN }}
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
 
       # Step 3: Grant execute permissions to the maven wrapper script
       - name: Make maven wrapper executable
@@ -45,3 +45,5 @@ jobs:
       # Step 6: Execute the deploy target
       - name: Deploy application
         run: ./mvnw deploy -DskipTests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
